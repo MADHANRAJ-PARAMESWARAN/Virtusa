@@ -3,7 +3,8 @@ import java.util.*;
 public class Password_Validator {
   
   public static int check(String password) {
-    
+
+    // Password Length Checker...
     if (password.length() < 8) {
       System.out.println("Too Short");
       return 1;
@@ -13,7 +14,7 @@ public class Password_Validator {
     Boolean haslower = false;
     Boolean hasspl   = false;
     
-    for(int i =0  ; i<password.length(); i++) {
+    for(int i = 0  ; i < password.length(); i++) {
     char ch = password.charAt(i);
       if (Character.isDigit(ch)) {
         hasdigit = true;
@@ -28,20 +29,20 @@ public class Password_Validator {
         hasspl = true;
       }
     }
-      if(!hasdigit) {
+      if(!hasdigit) { // digit logic...
         System.out.println("Password Should contain atleast one digit");
         return 1;
       }
         
-      if (!hasupper) {
+      if (!hasupper) { // upper logic...
         System.out.println("Password Should contain atleast one uppercase");
         return 1;
       }
       
-      if(!haslower) {
+      if(!haslower) { // lower logic...
           System.out.println("Password should contain atleast one lowercase");
       }
-      if(!hasspl) {
+      if(!hasspl) { // spl logic...
         System.out.println("Password Should contain atleast one special Character");
         return 1;
       }
@@ -51,6 +52,7 @@ public class Password_Validator {
   public static void main(String[]args) {
     Scanner sc = new Scanner(System.in);
     String password = sc.nextLine();
+    //Asking password till a valid one is entered...
     while(check(password) == 1) {
       password = sc.nextLine();
     }
